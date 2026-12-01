@@ -1,8 +1,8 @@
 # Codex Skills för hemsidor och webbappar
 
-31 fokuserade skills för Codex, med svenska användningsfraser och stöd för vanliga webbprojekt. Samlingen bygger på Socialmannen/skills och har anpassats för terminal, Git, projektets faktiska verktyg och verifiering i webbläsare.
+33 fokuserade skills för Codex, med svenska användningsfraser och stöd för webbprojekt och mobilappar. Samlingen bygger på Socialmannen/skills och har anpassats för terminal, Git, projektets faktiska verktyg och verifiering i webbläsare.
 
-Börja med startgruppen på tio skills och lägg till efter behov. Alla 28 tidigare skillnamn finns kvar. Tre nya skills täcker webbläsarkontroll, förhandspublicering samt Git/PR.
+Börja med startgruppen på tio skills och lägg till efter behov. Samlingen täcker även webbläsarkontroll, förhandspublicering, Git/PR och leverans till appbutiker.
 
 ## Installera
 
@@ -65,6 +65,7 @@ Skilda installationer med samma skillnamn slås inte ihop av Codex. Undvik att i
 - Webbapp med data och behörigheter: lägg till domain-modeling, tdd och security-review.
 - Betald produkt: lägg till pricing-and-paywalls och user-activation.
 - Leverans: lägg till preview-deploy och git-pr.
+- Från webb till mobilapp: lägg till web-to-mobile-app och app-store-readiness.
 
 [Användning och exempel](docs/USAGE.md) beskriver fler urval. [Flyttguiden](docs/MIGRATION.md) förklarar förändringarna från Lovable.
 
@@ -91,6 +92,7 @@ Stjärnan anger att skillen ingår i startgruppen.
 | [tdd](skills/engineering/tdd/SKILL.md) | Behavior-focused test-first work using the project's test stack. |
 | [ui-motion](skills/engineering/ui-motion/SKILL.md) | Purposeful animation with measured performance and reduced-motion support. |
 | [unslop-ui](skills/engineering/unslop-ui/SKILL.md) ★ | Give generic interfaces a deliberate visual identity. |
+| [web-to-mobile-app](skills/engineering/web-to-mobile-app/SKILL.md) | Shared architecture for PWA, iOS and Android releases. |
 
 ### Säkerhet och lansering
 
@@ -131,6 +133,7 @@ Stjärnan anger att skillen ingår i startgruppen.
 
 | Skill | Innehåll |
 | --- | --- |
+| [app-store-readiness](skills/delivery/app-store-readiness/SKILL.md) | App Store and Google Play review, rejection research and release evidence. |
 | [browser-qa](skills/delivery/browser-qa/SKILL.md) | Exercise real browser flows and document what was verified. |
 | [git-pr](skills/delivery/git-pr/SKILL.md) | Deliver scoped changes through commits, PRs and relevant CI checks. |
 | [preview-deploy](skills/delivery/preview-deploy/SKILL.md) | Prepare and verify a preview using the project's hosting setup. |

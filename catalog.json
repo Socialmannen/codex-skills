@@ -2,6 +2,12 @@
   "version": 1,
   "skills": [
     {
+      "name": "app-store-readiness",
+      "bucket": "delivery",
+      "summary": "Audit App Store and Google Play release candidates and diagnose rejections.",
+      "starter": false
+    },
+    {
       "name": "browser-qa",
       "bucket": "delivery",
       "summary": "Exercise real browser flows and document what was verified.",
@@ -96,6 +102,12 @@
       "bucket": "engineering",
       "summary": "Give generic interfaces a deliberate visual identity.",
       "starter": true
+    },
+    {
+      "name": "web-to-mobile-app",
+      "bucket": "engineering",
+      "summary": "Turn web apps into low-maintenance PWAs or iOS and Android apps.",
+      "starter": false
     },
     {
       "name": "landing-page-cro",

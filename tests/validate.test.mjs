@@ -12,7 +12,7 @@ test('the shipped collection and a minimal valid package pass validation', t => 
   const f = fixture(t);
   assert.deepEqual(validateRepository(f.root).errors, []);
   const result = validateRepository(ROOT);
-  assert.equal(result.count, 31);
+  assert.equal(result.count, 33);
   assert.deepEqual(result.errors, []);
 });
 
