@@ -2,6 +2,7 @@
 
 ## Ej publicerat
 
+- Tydliggjort appägarens checklista för HTTPS-staging, separat testdatabas, hemliga servervariabler och skillnaden mellan intern appport och publik URL. Lagt till SBS som markerat portexempel och varning mot att exponera databasportar.
 - Utökat web-to-mobile-app med ett återanvändbart upplägg för isolerad iOS- och Android-testning: staging-backend, lokal Supabase, HTTPS/nätverksväg, simulatorer, fysiska enheter och tydlig evidens per plattform.
 - Skärpt web-to-mobile-app med tidig kontroll av Xcode/JDK/Android SDK, KVM eller fysiska enheter, byggd HTTPS-routning och tydliga bevissteg från sync till installerad app. Kompletterat app-store-readiness med WebView-pilotbevis, faktisk CORS/origin-kontroll samt rättigheter och villkor för kartor, bilder och externa dataflöden.
 - Förtydligat mobilskills efter granskning av SBS, Dedquist, Spelkväll och Träningsapp: korsappberoenden, dynamisk katalog, osynkade träningsdata, sensorstöd och motsägande spelvillkor.
