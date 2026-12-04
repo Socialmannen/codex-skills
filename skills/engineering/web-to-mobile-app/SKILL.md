@@ -28,6 +28,8 @@ Before native setup, check the actual host and each target: macOS/Xcode and requ
 
 Confirm the HTTPS test backend, deployed route/version and owner before choosing its app URL. Check CORS from the app's actual WebView origin against the built server; a Vite preview or browser fixture can hide a missing route or preflight handled by another layer. See [host preflight and staged evidence](references/architecture-and-release.md#preflight-the-host-and-separate-evidence-stages).
 
+Set up the test environment before relying on device verification. Prefer an isolated, HTTPS staging backend and a separate app build configuration for shared iOS/Android testing. Keep a local backend for fast development, using a local Supabase project or synthetic fixtures with migrations and seed data; never point test setup at production credentials or data. Follow [the iOS and Android test environment setup](references/architecture-and-release.md#set-up-an-isolated-ios-and-android-test-environment), including the host-to-device network route and per-platform prerequisites.
+
 ## Prove the route on one journey
 
 For a plan, name one journey, the devices and a pass condition. For a Capacitor implementation, use the existing product repo by default. Keep the web app, its mobile client entry and the iOS/Android projects together so one change can update a shared screen. Keep signing and releases independent per app. Consider a separate repo when ownership or access actually requires it.

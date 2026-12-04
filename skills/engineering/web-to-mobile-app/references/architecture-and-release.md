@@ -34,6 +34,38 @@ Do not treat a browser test as a WebView test. A browser or fixture can verify s
 
 For an SSR or server-function backend, test the built production server or a deployed HTTPS test environment. Send `OPTIONS` and the real request from the exact origin reported by the packaged WebView; Capacitor origins vary with platform configuration. Confirm the route exists, the expected `Access-Control-Allow-Origin` and methods are returned, and the request reaches the intended handler. A dev server may answer preflight before the application route, and a successful browser request may use a different origin or cookie path. Do not solve this by broadly allowing origins or weakening credential checks.
 
+## Set up an isolated iOS and Android test environment
+
+Set up one predictable backend and two native test targets before testing a user journey. Keep test accounts, records, credentials, signing and deployment separate from production.
+
+### Backend and app configuration
+
+1. Prefer a dedicated staging deployment over a developer laptop for physical-device testing. Create a separate backend project/database, apply the same reviewed migrations as the target branch, seed synthetic or approved test data, and deploy the exact API contract the app uses. Use HTTPS, a stable staging hostname and environment-specific credentials. Confirm the staging owner and cleanup/refresh procedure.
+2. Keep the staging app API base URL in a test-only build configuration or CI secret. Make the URL visible in safe diagnostics or build metadata. Check that release builds cannot accidentally select staging and test builds cannot reach production by default. Never commit service-role keys, signing keys or copied production `.env` files.
+3. For local server work, start a separate local Supabase instance/project and load only the migrations and synthetic fixtures needed by the app. Do not link the CLI to the production project or reuse its credentials. Disable unneeded services and scheduled jobs where possible. Record exact startup, seed and shutdown commands; ensure reset removes only this local instance and its test data.
+4. Verify the backend route from the packaged WebView origin before opening the native app: send `OPTIONS`, then the real request and validate status, CORS origin/methods, response schema, pagination and error behavior. Confirm the backend revision and fixture version. A successful response from a mock is useful for client development, but label it and do not count it as staging integration evidence.
+5. Make the endpoint reachable from the test device. A device's `localhost` is not the developer computer. For local testing, use the platform's emulator host mapping (commonly `10.0.2.2` for Android Emulator), the iOS Simulator's host-reachable address where supported, or a LAN address from a trusted network. Physical-device testing should use HTTPS staging or an explicitly secured HTTPS development tunnel. Do not weaken ATS or Android cleartext rules in a release configuration; if a temporary exception is necessary for local debug, scope and remove it before release.
+
+### iOS setup
+
+- Use a Mac with a compatible Xcode version and the app's required iOS SDK. Install the project-pinned Node/package manager and dependencies, build the client assets, then run Capacitor sync for iOS.
+- For Simulator, install the required simulator runtime and create a simulator on the oldest supported iOS version plus a current version. Build and launch from Xcode or the project's documented `xcodebuild` command. The simulator does not prove camera, push, signing or other physical-only behavior.
+- For a physical iPhone, enable Developer Mode, trust the Mac and select a development team/provisioning profile. Install a development-signed build. Keep signing credentials in the team's secure store, never in the repo or app bundle.
+- Record Xcode/iOS SDK, simulator or device model, iOS version, app build, backend environment and API URL when reporting results.
+
+### Android setup
+
+- Install the project-required JDK (including `javac`), Android SDK platform/build tools, Android Gradle Plugin-compatible Gradle, and ADB. Set Android SDK configuration per the repo; accept licenses and verify the Gradle wrapper before building.
+- For an emulator, install a system image for the oldest supported Android version and a current version. Confirm hardware acceleration (KVM on Linux, the relevant host accelerator elsewhere) works and `adb devices -l` reports the emulator as online. A booted window with system-service errors is not a usable test device.
+- For a physical phone, enable Developer Options and USB debugging, authorize the host and verify `adb devices -l`. Build and install the debug APK or the internal test artifact, then confirm a cold launch with the development server stopped.
+- Record JDK, SDK/build tools, emulator image or device model, Android version, system WebView version, app build, backend environment and API URL.
+
+### Shared journey and environment cleanup
+
+Build and sync each platform from the same app revision and test against the same staging API. On each target, exercise clean install, cold launch without live reload, backend success, timeout/offline and retry, data persistence after force close, and external-link handoff. Validate the required feature on both a physical device and emulator when possible; distinguish observations by device type. Capture logs without tokens or personal data.
+
+Keep separate results for client build, Capacitor sync, native compilation, installation, API integration and installed journey. If a platform cannot be built or installed, name the missing host/tool/device and leave that stage unverified. After local testing, stop the local stack and discard ephemeral credentials/fixtures. Before sharing a test build, confirm the endpoint, fixture content and app signing configuration point to the intended staging environment.
+
 ### PWA
 
 - Ship a responsive HTTPS app with a stable manifest ID, deliberate scope/start URL, icons/maskable icon as appropriate and an install experience users can understand. If installing changes session or storage behavior, test it independently from a browser tab.

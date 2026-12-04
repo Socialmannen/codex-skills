@@ -13,4 +13,4 @@
 - [tdd](tdd/SKILL.md): Behavior-focused test-first work using the project's test stack.
 - [ui-motion](ui-motion/SKILL.md): Purposeful animation with measured performance and reduced-motion support.
 - [unslop-ui](unslop-ui/SKILL.md) ★: Give generic interfaces a deliberate visual identity.
-- [web-to-mobile-app](web-to-mobile-app/SKILL.md): Turn web apps into low-maintenance PWAs or iOS and Android apps; preflight native tools and record installed-stage evidence.
+- [web-to-mobile-app](web-to-mobile-app/SKILL.md): Turn web apps into low-maintenance PWAs or iOS and Android apps; set up isolated test environments, preflight native tools and record installed-stage evidence.

@@ -92,7 +92,7 @@ Stjärnan anger att skillen ingår i startgruppen.
 | [tdd](skills/engineering/tdd/SKILL.md) | Behavior-focused test-first work using the project's test stack. |
 | [ui-motion](skills/engineering/ui-motion/SKILL.md) | Purposeful animation with measured performance and reduced-motion support. |
 | [unslop-ui](skills/engineering/unslop-ui/SKILL.md) ★ | Give generic interfaces a deliberate visual identity. |
-| [web-to-mobile-app](skills/engineering/web-to-mobile-app/SKILL.md) | Shared PWA/Capacitor architecture, native toolchain preflight and installed-stage evidence. |
+| [web-to-mobile-app](skills/engineering/web-to-mobile-app/SKILL.md) | Shared PWA/Capacitor architecture, isolated iOS/Android test environments, native toolchain preflight and installed-stage evidence. |
 
 ### Säkerhet och lansering
 
