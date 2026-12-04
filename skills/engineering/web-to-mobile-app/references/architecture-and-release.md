@@ -46,6 +46,16 @@ Set up one predictable backend and two native test targets before testing a user
 4. Verify the backend route from the packaged WebView origin before opening the native app: send `OPTIONS`, then the real request and validate status, CORS origin/methods, response schema, pagination and error behavior. Confirm the backend revision and fixture version. A successful response from a mock is useful for client development, but label it and do not count it as staging integration evidence.
 5. Make the endpoint reachable from the test device. A device's `localhost` is not the developer computer. For local testing, use the platform's emulator host mapping (commonly `10.0.2.2` for Android Emulator), the iOS Simulator's host-reachable address where supported, or a LAN address from a trusted network. Physical-device testing should use HTTPS staging or an explicitly secured HTTPS development tunnel. Do not weaken ATS or Android cleartext rules in a release configuration; if a temporary exception is necessary for local debug, scope and remove it before release.
 
+If staging access or hosting work belongs to the app owner, give them this concrete checklist rather than asking them to open a guessed router port:
+
+1. Deploy the target branch/commit to a staging app service, not production.
+2. Attach a separate database/backend, apply the branch's migrations and seed synthetic test records.
+3. Configure the backend URL and server-only service credential in the hosting provider's secret settings; never send or commit the credential.
+4. Give the app service a stable HTTPS hostname. Route HTTPS traffic to the app server's verified internal listening port (for example, SBS's local server used port `4320`). Keep database and admin ports private (SBS's local Supabase API used `55331`); port numbers are examples and must be checked against the actual deployment.
+5. Provide the HTTPS base URL for the mobile build. If the workspace only has SSH access and no HTTP ingress, the owner must provide a staging host or approve a secured HTTPS tunnel; merely opening a local port does not expose a cloud workspace to a phone.
+
+Ask for the public base URL and a test device/build target, not for database service keys. Before using the URL, verify it resolves to staging, the route returns the expected API contract, CORS allows only the configured app origins, and a production build cannot inherit the staging endpoint accidentally.
+
 ### iOS setup
 
 - Use a Mac with a compatible Xcode version and the app's required iOS SDK. Install the project-pinned Node/package manager and dependencies, build the client assets, then run Capacitor sync for iOS.

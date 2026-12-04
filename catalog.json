@@ -106,7 +106,7 @@
     {
       "name": "web-to-mobile-app",
       "bucket": "engineering",
-      "summary": "Choose a low-maintenance route from web to mobile, set up isolated iOS/Android test environments, and verify installed apps.",
+      "summary": "Choose a low-maintenance web-to-mobile route, set up isolated iOS/Android staging and test environments, and verify installed apps.",
       "starter": false
     },
     {
