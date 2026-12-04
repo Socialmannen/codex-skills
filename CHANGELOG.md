@@ -2,6 +2,7 @@
 
 ## Ej publicerat
 
+- Skärpt web-to-mobile-app med tidig kontroll av Xcode/JDK/Android SDK, KVM eller fysiska enheter, byggd HTTPS-routning och tydliga bevissteg från sync till installerad app. Kompletterat app-store-readiness med WebView-pilotbevis, faktisk CORS/origin-kontroll samt rättigheter och villkor för kartor, bilder och externa dataflöden.
 - Förtydligat mobilskills efter granskning av SBS, Dedquist, Spelkväll och Träningsapp: korsappberoenden, dynamisk katalog, osynkade träningsdata, sensorstöd och motsägande spelvillkor.
 - Lagt till app-store-readiness med källbelagda avslagsfall och kontroll av exakt butiksversion samt web-to-mobile-app med felsökning av installerade webbklienter. Jämförelsen med fyra externa skills finns i [ursprungsunderlaget](docs/PROVENANCE.md#mobilappar).
 - Utökat UI-vägledningen med formulärfel, inmatningsmetoder, dialoger, containerfrågor och tillgänglig rörelse efter granskning av GoogleChrome Modern Web Guidance.

@@ -12,6 +12,28 @@ List the core 2–5 user journeys and the limitations each hits on iOS Safari, H
 | Low-latency complex graphics, long background work or hardware APIs the WebView cannot support | Prototype the specific native or cross-platform UI surface and reuse appropriate shared domain contracts. |
 | Public info, internal admin, template or embedded utility | Preserve the web route by default. Assess a separate store slot only if it serves an independent user need. |
 
+## Preflight the host and separate evidence stages
+
+Check the environment before creating native projects or spending time on emulator boots. Record availability and versions per platform:
+
+- iOS: macOS, Xcode and the required iOS SDK; simulator or physical iPhone; signing team and provisioning access for the intended build.
+- Android: full JDK, Gradle and Android SDK/build tools; ADB; physical phone or emulator. Confirm the emulator can use hardware acceleration (for example, KVM on Linux). If it cannot, select physical-device testing or an accelerated CI runner. A software-emulated boot loop, watchdog termination or missing package manager leaves installation unverified; do not bypass boot checks or report a pass.
+- Delivery: the actual HTTPS test environment, mobile API route and deployed revision; the environment owner; and whether deployment is in scope. A local server or fixture is useful for development but does not establish that the installed candidate can reach its intended backend.
+
+Keep these stages distinct in notes, PRs and review evidence:
+
+| Stage | Record | Does not prove |
+| --- | --- | --- |
+| Web/client build | Command, revision, configured `webDir`, `index.html`, and asset check | Capacitor sync or a native artifact |
+| Capacitor sync | Target, command and copied/generated project state | Native compilation, signing or installation |
+| Native artifact | iOS archive or Android APK/AAB, package ID, version, build command and signature type | Successful install or runtime behavior; a debug signature is not store signing |
+| Installed app | Device or emulator, physical/virtual status, hardware acceleration, OS, WebView version, artifact and cold launch with the dev server stopped | App Review readiness or behavior on untested platforms |
+| User journey | Backend environment/revision, actual WebView origin, API `OPTIONS` and request result, offline/retry behavior, data persistence and external URL handoff | Store submission or production access unless those were tested |
+
+Do not treat a browser test as a WebView test. A browser or fixture can verify shared UI and domain behavior, while native origins, CORS, local asset loading, system-browser intents and platform lifecycle need an installed app. Label mocks and intercepts explicitly.
+
+For an SSR or server-function backend, test the built production server or a deployed HTTPS test environment. Send `OPTIONS` and the real request from the exact origin reported by the packaged WebView; Capacitor origins vary with platform configuration. Confirm the route exists, the expected `Access-Control-Allow-Origin` and methods are returned, and the request reaches the intended handler. A dev server may answer preflight before the application route, and a successful browser request may use a different origin or cookie path. Do not solve this by broadly allowing origins or weakening credential checks.
+
 ### PWA
 
 - Ship a responsive HTTPS app with a stable manifest ID, deliberate scope/start URL, icons/maskable icon as appropriate and an install experience users can understand. If installing changes session or storage behavior, test it independently from a browser tab.
