@@ -92,7 +92,7 @@ Stjärnan anger att skillen ingår i startgruppen.
 | [tdd](skills/engineering/tdd/SKILL.md) | Behavior-focused test-first work using the project's test stack. |
 | [ui-motion](skills/engineering/ui-motion/SKILL.md) | Purposeful animation with measured performance and reduced-motion support. |
 | [unslop-ui](skills/engineering/unslop-ui/SKILL.md) ★ | Give generic interfaces a deliberate visual identity. |
-| [web-to-mobile-app](skills/engineering/web-to-mobile-app/SKILL.md) | Shared architecture for PWA, iOS and Android releases. |
+| [web-to-mobile-app](skills/engineering/web-to-mobile-app/SKILL.md) | Shared PWA/Capacitor architecture, isolated iOS/Android test environments, native toolchain preflight and installed-stage evidence. |
 
 ### Säkerhet och lansering
 
@@ -133,7 +133,7 @@ Stjärnan anger att skillen ingår i startgruppen.
 
 | Skill | Innehåll |
 | --- | --- |
-| [app-store-readiness](skills/delivery/app-store-readiness/SKILL.md) | App Store and Google Play review, rejection research and release evidence. |
+| [app-store-readiness](skills/delivery/app-store-readiness/SKILL.md) | App Store and Google Play review, rejection research, installed WebView evidence and data rights. |
 | [browser-qa](skills/delivery/browser-qa/SKILL.md) | Exercise real browser flows and document what was verified. |
 | [git-pr](skills/delivery/git-pr/SKILL.md) | Deliver scoped changes through commits, PRs and relevant CI checks. |
 | [preview-deploy](skills/delivery/preview-deploy/SKILL.md) | Prepare and verify a preview using the project's hosting setup. |

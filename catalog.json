@@ -4,7 +4,7 @@
     {
       "name": "app-store-readiness",
       "bucket": "delivery",
-      "summary": "Audit App Store and Google Play release candidates and diagnose rejections.",
+      "summary": "Audit App Store and Google Play releases, including installed WebView evidence and data rights.",
       "starter": false
     },
     {
@@ -106,7 +106,7 @@
     {
       "name": "web-to-mobile-app",
       "bucket": "engineering",
-      "summary": "Turn web apps into low-maintenance PWAs or iOS and Android apps.",
+      "summary": "Choose a low-maintenance route from web to mobile, set up isolated iOS/Android test environments, and verify installed apps.",
       "starter": false
     },
     {
