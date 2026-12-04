@@ -64,6 +64,8 @@ Use the project’s package runner with its locked Capacitor CLI. For a new shel
 
 Record device, OS, web/app build, environment, state and outcome. Cover iOS and Android clean install plus upgrade, tour without account where supported, system login callback, sign out, account deletion, permissions denied/changed, native back, safe areas, font scaling and screen reader. Test foreground/background/force close, stale data and reconnect, verified deep links with/without installation, notifications and payments as applicable. Add a tablet test for declared support. Note emulator and physical-device observations separately.
 
+For multiplayer or other shared realtime state, test two roles on separate devices through backgrounding and reconnect. Verify that retried commands are idempotent and that private state for one role never appears in another role's client, logs or notifications.
+
 ## Output for a portfolio decision
 
 For each project record store value, integration effort, compliance risks, selected route, owner, reusable modules, ongoing releases and a concrete exit criterion. If the risk or maintenance is disproportionate, keep the PWA route and state what would justify a store app. Pass the release candidate to the app-store-readiness skill for policy and review.

@@ -2,6 +2,7 @@
 
 ## Ej publicerat
 
+- Förtydligat mobilskills efter granskning av SBS, Dedquist, Spelkväll och Träningsapp: korsappberoenden, dynamisk katalog, osynkade träningsdata, sensorstöd och motsägande spelvillkor.
 - Lagt till app-store-readiness med källbelagda avslagsfall och kontroll av exakt butiksversion samt web-to-mobile-app med felsökning av installerade webbklienter. Jämförelsen med fyra externa skills finns i [ursprungsunderlaget](docs/PROVENANCE.md#mobilappar).
 - Utökat UI-vägledningen med formulärfel, inmatningsmetoder, dialoger, containerfrågor och tillgänglig rörelse efter granskning av GoogleChrome Modern Web Guidance.
 - Utökat SEO med källkritisk konkurrentanalys och tydlig skillnad mellan observationer och trafikuppskattningar.
